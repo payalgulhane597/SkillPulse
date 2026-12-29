@@ -1,0 +1,15 @@
+{% extends "insights/base.html" %}
+{% block title %}Skill Gap · SkillPulse{% endblock %}
+{% block content %}
+<section class="page-heading"><p class="eyebrow">YOUR NEXT CAREER MOVE</p><h1>Find your skill gap.</h1><p class="sub">Compare your current skills with the requirements in the uploaded job dataset.</p></section>
+<form method="post" class="panel form">{% csrf_token %}
+  <label>Target role<input name="target_role" placeholder="e.g. Python Developer" required></label>
+  <label>Your skills <small>(comma-separated)</small><textarea name="candidate_skills" rows="4" placeholder="Python, SQL, HTML, Git" required></textarea></label>
+  <button class="button" type="submit">Analyze my profile →</button>
+</form>
+{% if result %}
+<section class="panel result"><p class="eyebrow">YOUR MATCH SCORE</p><div class="score">{{ result.match_percent }}%</div><p>Compared against {{ result.sample_size }} relevant job listings.</p>
+<div class="grid two"><div><h2>Skills you have</h2><div class="chips">{% for s in result.matched %}<span class="chip good">{{ s }}</span>{% empty %}<p>No matching skills yet.</p>{% endfor %}</div></div>
+<div><h2>Skills to learn next</h2><div class="chips">{% for s in result.missing %}<span class="chip">{{ s }}</span>{% empty %}<p>Great! No missing skills in this dataset.</p>{% endfor %}</div></div></div>
+</section>{% endif %}
+{% endblock %}

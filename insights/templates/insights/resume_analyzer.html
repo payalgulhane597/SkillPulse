@@ -1,0 +1,94 @@
+
+{% extends "insights/base.html" %}
+
+{% block title %}Resume Analyzer · SkillPulse{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div>
+        <p class="eyebrow">AI-POWERED CAREER TOOL</p>
+        <h1>Resume Analyzer</h1>
+        <p class="sub">Discover your strengths and identify skills missing from your resume.</p>
+    </div>
+</section>
+
+<section class="panel">
+    <p class="eyebrow">START ANALYSIS</p>
+    <h2>Compare your resume with a job</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div style="margin:20px 0;">
+            <label><b>Upload Resume (PDF)</b></label><br><br>
+            <input type="file" name="resume" accept=".pdf" required>
+        </div>
+
+        <div style="margin:20px 0;">
+            <label><b>Paste Job Description</b></label><br><br>
+            <textarea name="job_description"
+                rows="8"
+                style="width:100%;padding:15px;border:1px solid #ddd;border-radius:10px;"
+                placeholder="Paste the job description here..."
+                required></textarea>
+        </div>
+
+        <button class="button" type="submit">Analyze My Resume →</button>
+    </form>
+</section>
+
+{% if result %}
+
+<section class="panel">
+    <p class="eyebrow">YOUR ANALYSIS</p>
+    <h2>Resume Match Result</h2>
+
+    <h1 style="font-size:48px;color:#2563eb;">
+        {{ result.match_score }}%
+    </h1>
+
+    <p>Overall Skill Match</p>
+
+    <div style="background:#e5e7eb;height:14px;border-radius:20px;overflow:hidden;">
+        <div style="width:{{ result.match_score }}%;background:#2563eb;height:14px;border-radius:20px;"></div>
+    </div>
+</section>
+
+<section class="grid">
+
+    <article class="panel">
+        <h2>Skills Found</h2>
+        {% for skill in result.resume_skills %}
+            <span class="chip">{{ skill }}</span>
+        {% empty %}
+            <p>No skills found.</p>
+        {% endfor %}
+    </article>
+
+    <article class="panel">
+        <h2>Matched Skills</h2>
+        {% for skill in result.matched_skills %}
+            <span class="chip">{{ skill }}</span>
+        {% empty %}
+            <p>No matched skills.</p>
+        {% endfor %}
+    </article>
+
+    <article class="panel">
+        <h2>Missing Skills</h2>
+        {% for skill in result.missing_skills %}
+            <span class="chip">{{ skill }}</span>
+        {% empty %}
+            <p>No missing skills!</p>
+        {% endfor %}
+    </article>
+
+</section>
+<button type="button" class="button" onclick="window.print()">
+    Download PDF Report ↓
+</button>
+
+{% endif %}
+
+{% endblock %}

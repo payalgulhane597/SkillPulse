@@ -1,0 +1,11 @@
+{% extends "insights/base.html" %}
+{% block title %}Upload Dataset · SkillPulse{% endblock %}
+{% block content %}
+<section class="page-heading"><p class="eyebrow">BRING YOUR OWN DATA</p><h1>Upload job listings.</h1><p class="sub">SkillPulse uses Pandas to clean and analyze your CSV dataset.</p></section>
+<form method="post" enctype="multipart/form-data" class="panel form">{% csrf_token %}
+<label>Choose CSV file<input type="file" name="dataset" accept=".csv" required></label>
+<p class="hint">Required columns: job_title, company, location, skills. Separate skills with semicolons.</p>
+<button class="button" type="submit">Analyze dataset →</button>
+</form>
+<section class="panel"><h2>Example</h2><code>job_title,company,location,skills<br>Python Developer,ABC Tech,Pune,Python; Django; Pandas; SQL</code></section>
+{% endblock %}

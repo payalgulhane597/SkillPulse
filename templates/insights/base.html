@@ -1,0 +1,65 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>{% block title %}SkillPulse{% endblock %}</title>
+
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    @media print {
+      .topbar,
+      footer,
+      form,
+      button {
+        display: none !important;
+      }
+
+      body {
+        background: white !important;
+      }
+
+      .container {
+        width: 100% !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <a class="brand" href="/">◉ SkillPulse</a>
+
+  <nav>
+    <a href="/">Dashboard</a>
+    <a href="/skill-gap/">Skill Gap</a>
+    <a href="/upload/">Upload Data</a>
+    <a href="/resume-analyzer/">Resume Analyzer</a>
+  </nav>
+</header>
+
+<main class="container">
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="notice">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+
+  {% block content %}
+  {% endblock %}
+
+</main>
+
+<footer>
+  SkillPulse · Career decisions powered by data
+</footer>
+
+</body>
+</html>
